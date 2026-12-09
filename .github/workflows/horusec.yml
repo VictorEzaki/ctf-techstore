@@ -1,0 +1,22 @@
+name: horusec security scan
+
+on: 
+  push:
+    branches: [main]
+
+jobs:
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Installar horusec cli
+        run: | 
+          curl -fssl https://raw.githubusercontent.com/ZupIT/horusec/main/deployments/scripts/instalar.sh | bash -s latest
+
+      - name: Executar análise de segurança
+        run: |
+          horusec start -p . -e="true"
