@@ -30,6 +30,5 @@ jobs:
           fetch-depth: 0
       - name: security
         run: |
-          echo "Repository Owner is: $REPOSITORY_OWNER"
           curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/master/deployments/scripts/install.sh | bash -s latest-rc
           horusec start -p . -e="true"
