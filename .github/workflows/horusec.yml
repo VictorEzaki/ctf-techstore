@@ -1,3 +1,4 @@
+# .github/workflows/horusec.yml
 name: Horusec
 
 on:
@@ -20,3 +21,9 @@ jobs:
       - name: Rodar Horusec
         run: |
           horusec start -p="./" -D
+
+      - name: Enviar resultado ao GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: horusec.sarif
