@@ -31,6 +31,4 @@ jobs:
       - name: security
         run: |
           curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/master/deployments/scripts/install.sh | bash -s latest-rc
-      - name: run-security
-        run: |
-          horusec start -p . -e="true"
+          horusec start -p "./" -e="true"
