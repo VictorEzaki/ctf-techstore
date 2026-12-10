@@ -19,4 +19,4 @@ jobs:
 
       - name: Rodar Horusec
         run: |
-          horusec start -p="./" -e="true" -o="sarif" -O="horusec.sarif"
+          horusec start -p="./" -D
