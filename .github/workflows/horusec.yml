@@ -5,14 +5,7 @@ on: [push]
 jobs:
   horusec-security:
     name: horusec-security
-    runs-on: ubuntu-latest
-
-    services:
-      docker:
-        image: docker:20.10.24-dind
-        options: --privileged
-        env:
-          DOCKER_TLS_CERTDIR: ""
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Check out code
@@ -21,8 +14,6 @@ jobs:
           fetch-depth: 0
 
       - name: Running Horusec Security
-        env:
-          DOCKER_HOST: tcp://localhost:2375
         run: |
           curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/main/deployments/scripts/install.sh | bash -s latest
           horusec start -p . -e="true"
