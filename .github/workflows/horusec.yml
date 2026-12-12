@@ -15,10 +15,13 @@ jobs:
       - name: Checkout do código
         uses: actions/checkout@v4
 
+      - name: Configurar Docker
+        uses: docker/setup-docker-action@v4
+
       - name: Instalar e executar Horusec
         run: |
           curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/main/deployments/scripts/install.sh | bash -s latest
-          horusec start -p . -D="true" -e="false" -o="json" -O="./horusec-report.json"
+          horusec start -p . -e="false" -o="json" -O="./horusec-report.json"
 
       - name: Salvar relatório como artefato
         if: always()
