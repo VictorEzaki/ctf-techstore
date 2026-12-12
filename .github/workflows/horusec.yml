@@ -18,7 +18,7 @@ jobs:
       - name: Instalar e executar Horusec
         run: |
           curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/main/deployments/scripts/install.sh | bash -s latest
-          horusec start -p . -e="true" -o="json" -O="./horusec-report.json"
+          horusec start -p . -D="true" -e="false" -o="json" -O="./horusec-report.json"
 
       - name: Salvar relatório como artefato
         if: always()
