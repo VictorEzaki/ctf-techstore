@@ -1,29 +1,28 @@
-# .github/workflows/horusec.yml
-name: Horusec
+name: Horusec Security Scan
 
 on:
   push:
-    branches: [main]
+    branches: [ "main" ]
   pull_request:
+    branches: [ "main" ]
 
 jobs:
-  horusec:
-    runs-on: ubuntu-latest   # já vem com Docker; não use `container:` neste job
+  horusec-security:
+    name: Run Horusec SAST
+    runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0     # necessário para analisar o histórico do git
+      - name: Checkout do código
+        uses: actions/checkout@v4
 
-      - name: Instalar Horusec
+      - name: Instalar e executar Horusec
         run: |
-          curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/main/deployments/scripts/install.sh | bash -s v2.8.0
+          curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/main/deployments/scripts/install.sh | bash -s latest
+          horusec start -p . -e="true" -o="json" -O="./horusec-report.json"
 
-      - name: Rodar Horusec
-        run: |
-          horusec start -p="./" -D
-
-      - name: Enviar resultado ao GitHub Code Scanning
+      - name: Salvar relatório como artefato
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: actions/upload-artifact@v4
         with:
-          sarif_file: horusec.sarif
+          name: horusec-report
+          path: horusec-report.json
