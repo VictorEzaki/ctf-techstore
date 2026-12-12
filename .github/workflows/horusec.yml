@@ -15,8 +15,18 @@ jobs:
       - name: Checkout do código
         uses: actions/checkout@v4
 
-      - name: Configurar Docker
-        uses: docker/setup-docker-action@v4
+      - name: Ajustar compatibilidade do Docker CLI para Horusec v2.8.0
+        run: |
+          sudo mv /usr/bin/docker /usr/bin/docker-real
+          sudo tee /usr/bin/docker > /dev/null << 'EOF'
+          #!/bin/bash
+          if [[ "$1" == "version" && "$2" == "--format" ]]; then
+            echo "20.10.24"
+          else
+            exec /usr/bin/docker-real "$@"
+          fi
+          EOF
+          sudo chmod +x /usr/bin/docker
 
       - name: Instalar e executar Horusec
         run: |
