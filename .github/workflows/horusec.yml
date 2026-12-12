@@ -5,13 +5,26 @@ on: [push]
 jobs:
   horusec-security:
     name: horusec-security
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Check out code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Ajustar saída de versão do Docker para Horusec v2.8.0
+        run: |
+          sudo mv /usr/bin/docker /usr/bin/docker-real
+          sudo tee /usr/bin/docker > /dev/null << 'EOF'
+          #!/bin/bash
+          if [[ "$1" == "-v" || "$1" == "--version" || "$1" == "version" ]]; then
+            echo "Docker version 20.10.24, build 297e128"
+          else
+            exec /usr/bin/docker-real "$@"
+          fi
+          EOF
+          sudo chmod +x /usr/bin/docker
 
       - name: Running Horusec Security
         run: |
