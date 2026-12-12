@@ -13,20 +13,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Ajustar saída de versão do Docker para Horusec v2.8.0
+      - name: Running Horusec Security via Docker Oficial
         run: |
-          sudo mv /usr/bin/docker /usr/bin/docker-real
-          sudo tee /usr/bin/docker > /dev/null << 'EOF'
-          #!/bin/bash
-          if [[ "$1" == "-v" || "$1" == "--version" || "$1" == "version" ]]; then
-            echo "Docker version 20.10.24, build 297e128"
-          else
-            exec /usr/bin/docker-real "$@"
-          fi
-          EOF
-          sudo chmod +x /usr/bin/docker
-
-      - name: Running Horusec Security
-        run: |
-          curl -fsSL https://raw.githubusercontent.com/ZupIT/horusec/main/deployments/scripts/install.sh | bash -s latest
-          horusec start -p . -e="true"
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "${{ github.workspace }}:/src" \
+            horuszup/horusec-cli:v2.8.0 \
+            horusec start -p /src -P "${{ github.workspace }}" -e="true"
